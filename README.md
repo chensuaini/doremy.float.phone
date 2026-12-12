@@ -1,4 +1,4 @@
-# AI Virtual Phone
+#AI虚拟电话
 
 一个基于 Next.js 的 AI 虚拟互动手机：在浏览器中模拟一部完整的手机，支持与你创建的 AI 角色进行仿真聊天、朋友圈互动与剧情创作。
 
@@ -15,25 +15,25 @@
 
 ## 运行要求
 
-- Node.js 20+（Next.js 15 要求 ≥ 18.18）
+-Node.js 20+(Next.js 15要求≥18.18)
 - 任意 OpenAI 兼容的 LLM API（OpenAI / DeepSeek / 中转站等），或 Anthropic / Google Gemini 官方 API
 
 ## 快速开始（本地运行）
 
-```bash
+```猛击
 git clone -b main <repo-url>
-cd <repo-dir>
-npm install
+CD<repo-dir>
+npm安装
 cp .env.example .env.local
 npm run dev
 ```
 
-浏览器打开 `http://localhost:3001`（默认端口 3001，可用 `PORT` 环境变量修改）。
+浏览器打开 `http://localhost:3001`（默认端口 3001，可用 `其他` 环境变量修改）。
 
 `.env.example` 已默认开启：
 
 ```env
-NEXT_PUBLIC_SELF_HOSTED_MODE=true
+next_PUBLIC_SELF_HOSTED_MODE=true
 ```
 
 这个模式跳过账号/激活码门禁，用本地单机账号直接进入，适合个人使用。其余环境变量全部可选，功能按需启用（见下表）。
@@ -46,62 +46,62 @@ NEXT_PUBLIC_SELF_HOSTED_MODE=true
 2. 创建或导入角色卡，开始聊天；
 3. 可选：在设置里继续配置生图、Minimax 语音、网易云音乐 API 等增强功能。
 
-## 部署到 Netlify / Vercel
+##部署到Netlify/Vercel
 
 两个平台都可以直接导入本仓库部署：
 
-1. 新建站点 / 项目，关联你 fork 或 clone 的仓库，选择 `main` 或 `test` 分支；
-2. 构建设置保持默认即可（Netlify 会自动读取仓库里的 `netlify.toml`；Vercel 自动识别 Next.js）；
+1. 新建站点 / 项目，关联你 fork 或 clone 的仓库，选择 `主要的` 或 `测试` 分支；
+ 快速开始（本地运行） 构建设置保持默认即可（Netlify 会自动读取仓库里的 `netlify.toml`；Vercel 自动识别 Next.js）；
 3. **在平台后台添加环境变量**（平台不会读取仓库里的 `.env.example`）：
 
    ```env
-   NEXT_PUBLIC_SELF_HOSTED_MODE=true
+   next_PUBLIC_SELF_HOSTED_MODE=true
    ```
 
 4. 部署完成后打开站点，按「首次使用」配置即可。
 
 ## 环境变量总表
 
-除 `NEXT_PUBLIC_SELF_HOSTED_MODE` 外全部可选，不填时对应功能自动隐藏或停用。
+除 `next_PUBLIC_SELF_HOSTED_MODE` 外全部可选，不填时对应功能自动隐藏或停用。
 
 | 变量 | 用途 |
 |---|---|
-| `NEXT_PUBLIC_SELF_HOSTED_MODE` | `true`=单机模式（推荐自部署开启）；`false`=启用账号/激活码门禁（需配 Supabase） |
-| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | 你自己的 Supabase 项目，启用云端功能时必填（服务端专用，勿放进 NEXT_PUBLIC） |
-| `MIXOLOGY_SUPABASE_URL` / `MIXOLOGY_SUPABASE_SERVICE_ROLE_KEY` | 独家特调专用的独立 Supabase 项目（酒材/配方/点赞/入柜/评论）。特调数据只走这里，不填则特调云端不开张，不会回退主库 |
-| `ACCOUNT_GATE_SECRET` | 账号门禁签名密钥，启用账号系统时设为随机长字符串 |
-| `VERIFY_ADMIN_KEY` | 成年审核/激活码管理后台密钥 |
-| `APP_MARKET_ADMIN_KEY` | 应用市场审核后台密钥（不填回退用 `VERIFY_ADMIN_KEY`） |
-| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | 便签墙实时刷新用（anon key 本身可公开） |
-| `NEXT_PUBLIC_IMAGE_GEN_PROXY_URL` | 通用生图代理地址，需自己部署代理服务 |
-| `NEXT_PUBLIC_DEFAULT_NETEASE_API_BASE` | 网易云音乐 API 默认地址（NeteaseCloudMusicApi 兼容实例，请自行部署）。留空时在线音乐隐藏，用户也可在音乐 APP 设置里自填 |
-| `NEXT_PUBLIC_NETEASE_REAL_IP` | 网易云 API 的 X-Real-IP 参数（海外部署解锁地区限制用） |
-| `TRIPO_API_KEY` | 可选的服务端兜底，一般不用填——用户在世界搭建界面内自行填写 Tripo key |
+| `next_PUBLIC_SELF_HOSTED_MODE` | `正确`=单机模式（推荐自部署开启）；`假的`=启用账号/激活码门禁（需配 Supabase） |
+| `在 SUPABASE_URL` / `SUPABBASE_SERVICE_ROLE_KEY` | 你自己的 Supabase 项目，启用云端功能时必填（服务端专用，勿放进 NEXT_PUBLIC） |
+| `MIXOLOGY_SUPABASE_URL` / `mixology_SUPABASE_SERVICE_ROLE_KEY` | 独家特调专用的独立 Supabase 项目（酒材/配方/点赞/入柜/评论）。特调数据只走这里，不填则特调云端不开张，不会回退主库 |
+| `account_GATE_SECRET` | 账号门禁签名密钥，启用账号系统时设为随机长字符串 |
+| `没有任何问题` | 成年审核/激活码管理后台密钥 |
+| `app_MARKET_ADMIN_KEY` | 应用市场审核后台密钥（不填回退用 `没有任何问题`） |
+| `next_PUBLIC_SUPABASE_URL` / `没有任何的子.` / `next_PUBLIC_SUPABASE_publishable_KEY` | 便签墙实时刷新用（anon key 本身可公开） |
+| `next_PUBLIC_IMAGE_GEN_PROXY_URL` | 通用生图代理地址，需自己部署代理服务 |
+| `美国政府的"安全"指令` | 网易云音乐 API 默认地址（NeteaseCloudMusicApi 兼容实例，请自行部署）。留空时在线音乐隐藏，用户也可在音乐 APP 设置里自填 |
+| `next_PUBLIC_网易_REAL_IP` | 网易云 API 的 X-Real-IP 参数（海外部署解锁地区限制用） |
+| `tripo_API_KEY` | 可选的服务端兜底，一般不用填——用户在世界搭建界面内自行填写 Tripo key |
 | `IMGBB_API_KEY` | 可选的服务端兜底，一般不用填——用户在应用内生图/图床设置里自行填写 |
-| `WEIXIN_PROXY` | 微信本地助手代理，见 `tools/weixin-local-assistant/README.md` |
+| `WEIXIN_PROXY` | 微信本地助手代理，见 `工具/weexin-local-assistant/README.md` |
 
 ## 启用自己的 Supabase（可选云端功能）
 
 账号、激活码、成年审核、便签墙、游戏大厅、应用市场、黑市等云端功能需要你自己的 Supabase 项目。推荐在 Supabase SQL Editor 直接执行 `docs/supabase-all-in-one.sql` 一键建齐全部云端功能（幂等脚本，重复执行不会破坏已有数据；粘贴后先确认最后一行是「全部结束」标记再 Run，防止复制被截断）。也可按需执行下列单个脚本：
 
-- `docs/account-supabase.sql`：账号、会话、激活码
-- `docs/verify-supabase.sql`：成年审核与审核图片桶（部署说明见 `docs/verify-setup.md`）
-- `docs/notewall-supabase.sql`：便签墙
-- `docs/game-hall-supabase.sql`：游戏大厅
-- `docs/custom-app-market-supabase.sql`：应用市场
-- `docs/black-market-supabase.sql`：黑市
-- `docs/online-play-supabase.sql`：多人联机（自定义APP/游戏的实时房间与云端共享，可选；不在一体脚本内，需单独执行）
-- `docs/moderation-supabase.sql`：内容管理（举报/管理员/下架/封号，可选；执行后用 SQL 把自己的账号 role 设为 admin，即可在 设置 → 管理中心 处理举报）
+- `docs/account-supatabase.sql`：账号、会话、激活码
+- `docs/verify-supatabase.sql`：成年审核与审核图片桶（部署说明见 `docs/verify-setup.md`）
+- `docs/notewall-supbase.sql`：便签墙
+- `docs/game-hall-supbase.sql`：游戏大厅
+- `docs/custom-app-market-subbase.sql`：应用市场
+- `docs/黑市subbase.sql`：黑市
+- `docs/online-play-supatabase.sql`：多人联机（自定义APP/游戏的实时房间与云端共享，可选；不在一体脚本内，需单独执行）
+- `docs/moderation-subbase.sql`：内容管理（举报/管理员/下架/封号，可选；执行后用 SQL 把自己的账号 role 设为 admin，即可在 设置 → 管理中心 处理举报）
 
 然后关闭单机模式并填入服务端密钥：
 
 ```env
-NEXT_PUBLIC_SELF_HOSTED_MODE=false
+next_PUBLIC_SELF_HOSTED_MODE=false
 SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-ACCOUNT_GATE_SECRET=your-random-long-secret
+SUABBASE_SERVICE_ROLE_KEY=您的服务角色密钥
+account_GATE_SECRET=您的随机长机密
 # 可选：启用多人联机（Project Settings → API 的 anon public key）
-SUPABASE_ANON_KEY=your-anon-key
+SUABBASE_ANON_KEY=您的非密钥
 ```
 
 不要把 `.env.local` 提交到 Git。
@@ -110,12 +110,12 @@ SUPABASE_ANON_KEY=your-anon-key
 
 本仓库长期保留两个设备兼容版本：
 
-- `main`：正常设备版
-- `test`：兼容设备版，部分设备全屏或显示异常时部署此分支
+- `主要的`：正常设备版
+- `测试`：兼容设备版，部分设备全屏或显示异常时部署此分支
 
 ## 常用命令
 
-```bash
+```猛击
 npm run dev     # 本地开发（端口 3001）
 npm run build   # 生产构建
 npm run start   # 生产运行
